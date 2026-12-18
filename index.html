@@ -1331,7 +1331,8 @@ html{overflow-x:clip}
     .scenario-panel{display:none;padding:clamp(14px,2vw,20px);border:1px solid rgba(184,151,58,.24);background:rgba(10,22,40,.58)}
     #scenario-compare:has(#scenario-base:checked) .scenario-panel[data-scenario-panel="base"],
     #scenario-compare:has(#scenario-strain:checked) .scenario-panel[data-scenario-panel="strain"],
-    #scenario-compare:has(#scenario-resilience:checked) .scenario-panel[data-scenario-panel="resilience"]{display:block}
+    #scenario-compare:has(#scenario-resilience:checked) .scenario-panel[data-scenario-panel="resilience"],
+    #scenario-compare:has(#scenario-relaxation:checked) .scenario-panel[data-scenario-panel="relaxation"]{display:block}
     .scenario-panel h4{margin:0 0 8px;color:var(--text);font:400 clamp(1.15rem,2vw,1.4rem)/1.3 var(--serif)}
     .scenario-panel>p{margin:0 0 16px;color:var(--muted);font:.86rem/1.6 var(--sans)}
     .scenario-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -1665,6 +1666,27 @@ html{overflow-x:clip}
 </style>
 
   <link rel="stylesheet" href="assets/report-search.css?v=20261106-1">
+
+  <style id="strategic-scenario-matrix">
+    #infor-2027 .strategic-axes{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #scenario-compare .strategic-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #scenario-compare .strategic-choice{min-height:84px;min-width:0;padding:13px 15px;border-left:3px solid var(--scenario-tone);overflow-wrap:anywhere}
+    #scenario-compare .strategic-choice strong{font-size:clamp(.95rem,1.5vw,1.16rem)}
+    #scenario-compare .strategic-choice small{display:block;color:var(--muted);font-size:.76rem;line-height:1.5}
+    #scenario-compare .strategic-base{--scenario-tone:#c59b4f}
+    #scenario-compare .strategic-strain{--scenario-tone:#b77770}
+    #scenario-compare .strategic-resilience{--scenario-tone:#83a68c}
+    #scenario-compare .strategic-relaxation{--scenario-tone:#91a5bd}
+    #scenario-compare .strategic-signals{margin-top:14px;padding:12px 14px;border:1px solid var(--line);background:rgba(17,48,64,.32)}
+    #scenario-compare .strategic-signals h5{margin:0 0 7px;color:var(--gold);font:700 .72rem/1.45 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+    #scenario-compare .strategic-signals ul{margin:0;padding-left:1.25rem;color:var(--muted);font:.82rem/1.55 var(--sans)}
+    #scenario-compare .strategic-signals li+li{margin-top:5px}
+    #infor-2027 .strategic-priorities li{margin-bottom:10px}
+    @media(max-width:700px){#infor-2027 .strategic-axes{grid-template-columns:1fr}#scenario-compare .strategic-choice{min-height:82px;padding:10px}#scenario-compare .strategic-choice small{font-size:.68rem}}
+    @media(max-width:400px){#scenario-compare .strategic-choices{grid-template-columns:1fr}}
+    @supports not selector(:has(*)){#scenario-compare .strategic-choices{display:none}}
+    @media print{#scenario-compare .scenario-panel{display:block!important;break-inside:avoid;margin-bottom:12px}#scenario-compare .strategic-choices{display:none}}
+  </style>
 </head>
 <body>
   <div class="report-terrain" aria-hidden="true"></div>
@@ -1707,7 +1729,7 @@ html{overflow-x:clip}
         <nav class="toc-body" aria-label="Rapportens kapitel och underrubriker">
           <p class="toc-title">I rapporten</p>
           <div id="report-toc-tree">
-            <div class="toc-main-links"><a href="#bedomningar">Samlad bedömning</a><a href="#lasanvisning">Läsanvisning</a><a href="#fallkarta">Fallkarta och fallförteckning</a><a href="#varldsordning">01 · Världsordning</a><a href="#sakerhetslage">02 · Europas säkerhetsläge</a><a href="#sverige">03 · Hot mot Sverige</a><a href="#strategiska-domainer">04 · Förmåga och beroenden</a><a href="#infor-2027">Scenarier och indikatorer inför 2027</a><a href="#metod">Metod och källor</a></div>
+            <div class="toc-main-links"><a href="#bedomningar">Samlad bedömning</a><a href="#lasanvisning">Läsanvisning</a><a href="#fallkarta">Fallkarta och fallförteckning</a><a href="#varldsordning">01 · Världsordning</a><a href="#sakerhetslage">02 · Europas säkerhetsläge</a><a href="#sverige">03 · Hot mot Sverige</a><a href="#strategiska-domainer">04 · Förmåga och beroenden</a><a href="#infor-2027">Strategisk framåtblick – 2027</a><a href="#metod">Metod och källor</a></div>
           </div>
         </nav>
       </details>
@@ -5033,151 +5055,109 @@ html{overflow-x:clip}
 </section>
 
       <section class="section" id="infor-2027" aria-labelledby="h-infor-2027">
-  <div class="section-kicker">Möjliga utvecklingar</div>
-  <h2 id="h-infor-2027">Tre sätt utvecklingen kan gå under 2027</h2>
+  <h2 id="h-infor-2027">Strategisk framåtblick – 2027</h2>
   <div class="longform">
-    <p>Scenarierna visar hur <a href="#bedomningar">rapportens fyra bedömningar</a> kan påverka varandra under 2027. De bygger på Europas beroende av USA, återkommande angrepp mot viktiga samhällsfunktioner, digital rekrytering till nya hotförsök och Sveriges pågående beredskapsarbete. Det första scenariot ligger närmast rapportens samlade bedömning vid ingången till 2027, men de tre förloppen kan förekomma parallellt i olika sektorer. Det andra beskriver ett läge med fler samtidiga störningar och det tredje ett läge med bättre beredskap. Scenarierna är möjliga förlopp, inte egna prognoser med sannolikhetsgrader.</p>
-
-    <p>Vid ingången till 2027 finns belägg för både ökad belastning och förstärkt beredskap. <a href="https://www.consilium.europa.eu/en/meetings/european-council/2026/12/16/">Europeiska rådets slutsatser den 16 december</a> visar att behovet av stöd till Ukrainas elförsörjning och luftförsvar kvarstår, samtidigt som EU vill se en varaktig fred. <a href="#ref-c4-livsmedel-lager">Leveranserna till svenska livsmedelslager</a> och <a href="#ref-c4-fresenius">avtalet om läkemedelstillverkning</a> ger konkreta förutsättningar för bättre uthållighet. De visar ännu inte att samhället som helhet kan hantera långvariga, samtidiga avbrott.</p>
-    <div class="scenario-basis"><strong>Utgångspunkt</strong><p>Följderna blir större när flera störningar träffar samma system innan den första skadan är reparerad. Antalet incidenter är därför mindre viktigt än hur länge de varar, om de inträffar samtidigt och vilka verksamheter som påverkas. El, kommunikation, digital identitet, betalningar, satellittjänster och personal stödjer många andra funktioner. En reserv ger verklig uthållighet först när den har egen kraft eller en annan förbindelse, kan bemannas och har prövats under belastning.</p></div>
-    <div class="scenario-axes" aria-label="Tre faktorer som varierar mellan scenarierna">
-      <div class="scenario-axis"><strong>Störningsbelastning</strong><span>Från avgränsade avbrott med tid för återställning till flera samtidiga eller utdragna bortfall.</span></div>
-      <div class="scenario-axis"><strong>Operativ svensk förmåga</strong><span>Från beslut och organisationsbygge till bemannade, övade reserver med fungerande reparation och ledning.</span></div>
-      <div class="scenario-axis"><strong>Allierad tillgänglighet</strong><span>Från amerikanskt och europeiskt stöd som finns när det efterfrågas till förmågor som är bundna, försenade eller prioriteras till andra områden.</span></div>
+    <p>Vid ingången till 2027 är två frågor särskilt viktiga för Sveriges säkerhet: om hotet mot Europa ökar eller minskar, och om allierade kan ge det stöd de har åtagit sig. Båda påverkar vilka uppgifter Sverige behöver lösa med egna resurser. De fyra scenarierna nedan utgår från <a href="#bedomningar">rapportens samlade bedömning</a> och prövar olika svar på dessa frågor.</p>
+    <p>Utgångsläget är ett fortsatt högt hottryck och ett Europa som fortfarande behöver amerikanska stödförmågor. <a href="https://www.consilium.europa.eu/en/meetings/european-council/2026/12/16/">Europeiska rådets slutsatser den 16 december</a> visar att behovet av stöd till Ukraina kvarstår. Sverige bygger samtidigt upp det civila försvaret, bland annat genom <a href="#ref-c4-livsmedel-lager">livsmedelslager</a> och <a href="#ref-c4-fresenius">avtal om läkemedelstillverkning</a>. Förstärkningarna behöver fungera även när Sverige har större uppgifter inom Nato.</p>
+    <div class="scenario-axes strategic-axes" aria-label="Två avgörande osäkerheter">
+      <div class="scenario-axis"><strong>Säkerhetspolitiskt hottryck</strong><span>Från fortsatt eller ökad belastning genom krig, sabotage och statlig påverkan till en varaktig minskning jämfört med 2026.</span></div>
+      <div class="scenario-axis"><strong>Allierat stöd</strong><span>Från bibehållet eller starkare politiskt och operativt stöd till en försämrad tillgång på stöd till följd av politiska beslut eller brist på tillgängliga resurser.</span></div>
     </div>
-    <details class="scenario-method"><summary>Så har scenarierna byggts</summary><div>
-      <p>Scenarierna kombinerar ett omvärldsläge med en händelsekedja. Det följer <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--4434--SE">FOI:s metod för scenarier i planering för civilt försvar</a>: förtydliga hotbilden, välj scenariobyggstenar, formulera förlopp och kvalitetssäkra dem mot planeringsfrågan. Syftet är att hitta åtgärder som är användbara i flera möjliga utvecklingar, inte att förutsäga en enda framtid.</p>
-      <p>Scenarierna bygger på rapportens dokumenterade fall och på <a href="https://www.mcf.se/sv/publikationer/nationell-risk--och-sarbarhetsbedomning-nrsb-2025/">Nationell risk- och sårbarhetsbedömning 2025</a>. De har jämförts med <a href="https://nato.int/en/about-us/official-texts-and-resources/official-texts/2026/09/15/2026-resilience-baseline-requirements">Natos krav på civil motståndskraft 2026</a>. Kraven tar upp störningar som sprids mellan system, civilt stöd till militära operationer, reparationer, rymdberoenden och konkurrens om resurser. <a href="https://commission.europa.eu/topics/preparedness_en">EU:s beredskapsstrategi</a> och <a href="https://www.oecd.org/en/publications/foresight-toolkit-for-resilient-public-policy_bcdd9304-en.html">OECD:s metodstöd</a> har använts för att låta scenarierna omfatta flera samhällsområden och ge tydliga tecken att följa.</p>
+    <p>Scenarierna är möjliga omvärldsutvecklingar, inte fyra prognoser med egna sannolikhetstal. Ett pressat Europa ligger närmast rapportens utgångsläge. Det förutsätter dock att huvuddelen av de allierade åtagandena fullföljs. Svensk beredskap är inte en av matrisens axlar: den prövas i varje scenario. Utvecklingen kan också förflyttas mellan scenarierna under året.</p>
+    <details class="scenario-method"><summary>Metod och underlag för scenarierna</summary><div>
+      <p>Matrisen kombinerar två centrala osäkerheter för att pröva fyra olika omvärldslägen. Inriktningen bygger på principen att använda alternativa framtider för planering, beskriven i <a href="https://www.foi.se/rapportsammanfattning?reportNo=FOI-R--4434--SE">FOI:s Att använda scenarier i planering för civilt försvar</a> och <a href="https://www.oecd.org/en/publications/foresight-toolkit-for-resilient-public-policy_bcdd9304-en.html">OECD:s metodstöd för strategisk framåtblick</a>. De två axlarna och de fyra scenarierna är rapportens egen analys.</p>
+      <p>Konsekvenserna för Sverige bygger på rapportens dokumenterade fall, <a href="https://www.mcf.se/sv/publikationer/nationell-risk--och-sarbarhetsbedomning-nrsb-2025/">Nationell risk- och sårbarhetsbedömning 2025</a>, <a href="https://nato.int/en/about-us/official-texts-and-resources/official-texts/2026/09/15/2026-resilience-baseline-requirements">Natos krav på civil motståndskraft 2026</a> och <a href="https://commission.europa.eu/topics/preparedness_en">EU:s beredskapsstrategi</a>. Scenarierna slår inte fast orsaken till framtida incidenter eller att olika händelser är samordnade.</p>
     </div></details>
-
-    <div class="scenario-compare" id="scenario-compare">
-      <p class="scenario-compare-intro" id="scenario-compare-label"><strong>Jämför tre utvecklingsförlopp</strong>Välj ett scenario för att se hur samma beroenden kan ge olika följder för hotbild, ledning, samhällsviktig drift och resurser.</p>
-      <div class="scenario-choices" role="radiogroup" aria-labelledby="scenario-compare-label">
-        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-base" checked>
-        <label class="scenario-choice" for="scenario-base"><span class="scenario-choice-number" aria-hidden="true">01</span><span><strong>Små marginaler</strong><small>Återkommande störningar</small></span></label>
-        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-strain">
-        <label class="scenario-choice" for="scenario-strain"><span class="scenario-choice-number" aria-hidden="true">02</span><span><strong>Sammansatt belastning</strong><small>Flera system påverkas</small></span></label>
-        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-resilience">
-        <label class="scenario-choice" for="scenario-resilience"><span class="scenario-choice-number" aria-hidden="true">03</span><span><strong>Övad uthållighet</strong><small>Snabbare återställning</small></span></label>
+    <h3 class="topic-visual topic-scenarios" id="scenarier-2027" style="--topic-bg:url('assets/topic-scenarier-2027.webp');--topic-position:center;">Fyra möjliga omvärldsutvecklingar</h3>
+    <div class="scenario-compare strategic-compare" id="scenario-compare">
+      <p class="scenario-compare-intro" id="scenario-compare-label"><strong>Scenariomatris</strong>Välj ett scenario för att läsa om drivkrafter, konsekvenser och tidiga indikatorer.</p>
+      <div class="scenario-choices strategic-choices" role="radiogroup" aria-labelledby="scenario-compare-label">
+        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-base" checked aria-controls="scenario-content-base">
+        <label class="scenario-choice strategic-choice strategic-base" for="scenario-base"><span><strong>Ett pressat Europa</strong><small>Högt hottryck · starkt allierat stöd</small></span></label>
+        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-strain" aria-controls="scenario-content-strain">
+        <label class="scenario-choice strategic-choice strategic-strain" for="scenario-strain"><span><strong>Ett Europa under dubbel press</strong><small>Högt hottryck · försvagat allierat stöd</small></span></label>
+        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-resilience" aria-controls="scenario-content-resilience">
+        <label class="scenario-choice strategic-choice strategic-resilience" for="scenario-resilience"><span><strong>Strategiskt andrum</strong><small>Minskat hottryck · starkt allierat stöd</small></span></label>
+        <input class="scenario-choice-input" type="radio" name="scenario-compare" id="scenario-relaxation" aria-controls="scenario-content-relaxation">
+        <label class="scenario-choice strategic-choice strategic-relaxation" for="scenario-relaxation"><span><strong>En osäker avspänning</strong><small>Minskat hottryck · försvagat allierat stöd</small></span></label>
       </div>
       <div class="scenario-panels">
-        <section class="scenario-panel" data-scenario-panel="base" aria-labelledby="scenario-panel-base">
-          <h4 id="scenario-panel-base">Återkommande störningar, små marginaler</h4>
-          <p>De flesta händelser förblir avgränsade, men de återkommer tillräckligt ofta för att binda personal, reservmateriel och ledningskapacitet. Förmågan förbättras genom lager, avtal och utbildning, men inte lika snabbt som uppgifterna tillkommer.</p>
+        <section class="scenario-panel" id="scenario-content-base" data-scenario-panel="base" aria-labelledby="scenario-panel-base">
+          <h4 id="scenario-panel-base">Ett pressat Europa</h4>
+          <p>Kriget i Ukraina fortsätter eller en vapenvila förblir instabil. Ryssland fortsätter att utöva påtryckningar mot europeiska länder, men USA och övriga Natoallierade fullföljer huvuddelen av sina försvarsåtaganden.</p>
           <div class="scenario-dimensions">
-            <div class="scenario-dimension"><h5>Hot och påverkan</h5><p>Rekryteringsförsök, intrång, sabotageförberedelser och störningar fortsätter. Flera försök stoppas, men varje ärende kräver spaning, skydd och uppföljning.</p></div>
-            <div class="scenario-dimension"><h5>Ledning och information</h5><p>UND startar med fortsatt inhämtning och analys, men överföring av personal, behörigheter och partnersamarbeten lämnar liten reserv vid hög belastning.</p></div>
-            <div class="scenario-dimension"><h5>Samhällsviktig drift</h5><p>Reservkraft, manuella rutiner och alternativa förbindelser håller prioriterad verksamhet i gång, medan ordinarie service och underhåll skjuts upp.</p></div>
-            <div class="scenario-dimension"><h5>Personal och försörjning</h5><p>Samma tekniker, drivmedel, datakanaler, vårdresurser och reservdelar behövs för civil drift, nationellt försvar och allierade uppgifter.</p></div>
+            <div class="scenario-dimension"><h5>Drivkrafter</h5><p>Ingen uppgörelse ger Ukraina varaktiga säkerhetsgarantier. Trots politisk oenighet enas allierade om finansiering, militära bidrag och fortsatt stöd till Ukraina.</p></div>
+            <div class="scenario-dimension"><h5>Europa och Norden</h5><p>Nato kan avskräcka och förstärka utsatta medlemsländer, men europeisk försvarsproduktion och amerikanska stödförmågor är hårt efterfrågade. För Norden innebär det fortsatt militär närvaro och större krav på gränsöverskridande transporter.</p></div>
+            <div class="scenario-dimension"><h5>Sveriges hotbild</h5><p>Säkerhetsmyndigheterna måste fortsatt hantera spioneri, misstänkta sabotageförberedelser, påverkansoperationer och digital rekrytering av utförare. Svenska verksamheter med koppling till Nato och Ukrainastödet är särskilt berörda.</p></div>
+            <div class="scenario-dimension"><h5>Svenskt totalförsvar</h5><p>Sverige kan planera med stöd från allierade, men behöver upprätthålla egen beredskap och samtidigt bidra i närområdet. Personal, transporter och försörjning blir återkommande prioriteringsfrågor. Reservrutiner måste fungera utan att den ordinarie verksamheten försämras över tid.</p></div>
           </div>
-          <nav class="scenario-links" aria-label="Följ upp små marginaler"><a href="#indicator-support">Följ allierad tillgänglighet</a><a href="#indicator-und">Följ UND:s kontinuitet</a><a href="#indicator-continuity">Följ reservdriften</a><a href="#indicator-priorities">Följ resursprioriteringen</a><a href="#indicator-personnel">Följ personalförsörjningen</a></nav>
+          <div class="strategic-signals"><h5>Tidiga indikatorer</h5><ul><li>Fortsatta skador på civil infrastruktur i Ukraina och Europa.</li><li>Faktiskt genomförda allierade förstärkningar och nya finansieringsbeslut för Ukrainastödet.</li><li>Fortsatta europeiska myndighetsbesked om hot mot försvarsindustrin.</li></ul></div>
+          <nav class="scenario-links" aria-label="Fördjupad uppföljning av ett pressat europa"><a href="#indicator-peace">Följ krig och förhandlingar</a><a href="#indicator-support">Följ allierat stöd</a><a href="#indicator-disruptions">Följ hottrycket</a></nav>
         </section>
-        <section class="scenario-panel" data-scenario-panel="strain" aria-labelledby="scenario-panel-strain">
-          <h4 id="scenario-panel-strain">Samtidiga bortfall och konkurrerande behov</h4>
-          <p>Störningar sammanfaller innan återställningen är klar. Följderna växer när de träffar samma beroenden, även om de har olika orsaker och utförare.</p>
+        <section class="scenario-panel" id="scenario-content-strain" data-scenario-panel="strain" aria-labelledby="scenario-panel-strain">
+          <h4 id="scenario-panel-strain">Ett Europa under dubbel press</h4>
+          <p>Det säkerhetspolitiska läget försämras samtidigt som amerikanska resurser och politiska beslut begränsar stödet till Europa. Europeiska länder behöver fylla luckor innan egna ersättningar är färdiga.</p>
           <div class="scenario-dimensions">
-            <div class="scenario-dimension"><h5>Hot och påverkan</h5><p>Fysiska angrepp, cyberstörningar och andra avbrott sammanfaller. En del kan vara brottsliga eller statligt styrda, andra kan orsakas av väder eller tekniska fel. Vilseledande uppgifter försvårar bedömningen.</p></div>
-            <div class="scenario-dimension"><h5>Ledning och information</h5><p>Störda förbindelser, ofullständig lägesbild och oklara prioriteringar fördröjer beslut om var reservkraft, skydd och reparationsresurser ska sättas in.</p></div>
-            <div class="scenario-dimension"><h5>Samhällsviktig drift</h5><p>Ett regionalt elavbrott påverkar mobilnät och teknisk styrning. Kommunikationsbortfallet försvårar betalningar, journaler, larm och fördelning av resurser.</p></div>
-            <div class="scenario-dimension"><h5>Personal och försörjning</h5><p>Tekniker, vårdpersonal, drivmedel, reservdelar och säkert tillträde räcker inte samtidigt till återställning, samhällsservice och värdlandsstöd.</p></div>
+            <div class="scenario-dimension"><h5>Drivkrafter</h5><p>Förhandlingarna om Ukraina strandar eller en vapenvila bryts. USA prioriterar andra områden, medan budgetkonflikter eller motsättningar mellan europeiska regeringar försenar gemensamma åtgärder.</p></div>
+            <div class="scenario-dimension"><h5>Europa och Norden</h5><p>Europeiska länder konkurrerar om tillgängliga militära transporter, luftförsvar, underrättelser och materiel. De nordiska och baltiska länderna behöver i högre grad samordna det egna försvaret och mottagandet av förstärkningar.</p></div>
+            <div class="scenario-dimension"><h5>Sveriges hotbild</h5><p>Ett försämrat omvärldsläge kan öka risken för påtryckningar, underrättelseverksamhet och störningar mot svenska försvars- och samhällsfunktioner. Misstänkta angrepp kan sammanfalla med tekniska fel eller andra kriser utan att de har samma orsak.</p></div>
+            <div class="scenario-dimension"><h5>Svenskt totalförsvar</h5><p>Sverige behöver klara fler militära och civila uppgifter med mindre stöd utifrån. Vid ett utdraget avbrott kan vård, kommunikation, elförsörjning och allierade insatser konkurrera om samma resurser. Störst betydelse får tillgänglig personal, oberoende reserver och fungerande beslut om prioritering.</p></div>
           </div>
-          <nav class="scenario-links" aria-label="Följ samtidiga störningar"><a href="#indicator-continuity">Följ hur störningar sprids</a><a href="#indicator-command">Följ lägesbilden</a><a href="#indicator-space">Följ GNSS och satellittjänster</a><a href="#indicator-restoration">Följ återställningen</a><a href="#indicator-priorities">Följ konkurrerande behov</a><a href="#indicator-disruptions">Följ dokumenterade avbrott</a></nav>
+          <div class="strategic-signals"><h5>Tidiga indikatorer</h5><ul><li>Avbrutna förhandlingar eller återkommande brott mot en vapenvila.</li><li>Verkställda minskningar av amerikanska styrkeåtaganden eller inställda leveranser och förstärkningar.</li><li>Fler belagda skadehändelser och avbrott som kräver samtidiga insatser.</li></ul></div>
+          <nav class="scenario-links" aria-label="Fördjupad uppföljning av ett europa under dubbel press"><a href="#indicator-support">Följ stödförmågor</a><a href="#indicator-disruptions">Följ angrepp och avbrott</a><a href="#indicator-continuity">Följ svensk beredskap</a></nav>
         </section>
-        <section class="scenario-panel" data-scenario-panel="resilience" aria-labelledby="scenario-panel-resilience">
-          <h4 id="scenario-panel-resilience">Övad uthållighet begränsar följderna</h4>
-          <p>Incidenter fortsätter, men fel isoleras, reserver kopplas in och resurser omfördelas innan störningen sprids till fler verksamheter.</p>
+        <section class="scenario-panel" id="scenario-content-resilience" data-scenario-panel="resilience" aria-labelledby="scenario-panel-resilience">
+          <h4 id="scenario-panel-resilience">Strategiskt andrum</h4>
+          <p>En trovärdig uppgörelse eller varaktig minskning av striderna begränsar det omedelbara hotet mot europeiska samhällsfunktioner. Nato håller samman och stödet till europeisk försvarsuppbyggnad fortsätter.</p>
           <div class="scenario-dimensions">
-            <div class="scenario-dimension"><h5>Hot och påverkan</h5><p>Fler rekryteringskedjor och förberedelser upptäcks före genomförandet. Skyddet av sekundära mål och reparationsplatser anpassas efter den gemensamma lägesbilden.</p></div>
-            <div class="scenario-dimension"><h5>Ledning och information</h5><p>UND:s övergång fungerar, beslutskedjorna är övade och myndigheter samt operatörer delar information som går att agera på över skyddade förbindelser.</p></div>
-            <div class="scenario-dimension"><h5>Samhällsviktig drift</h5><p>Reservkraft med säkrad bränslepåfyllning, alternativa kommunikations- och tidskällor samt manuella rutiner håller vård, betalningar och teknisk drift i gång.</p></div>
-            <div class="scenario-dimension"><h5>Personal och försörjning</h5><p>Tillgängliga reparationsresurser, prövade avtal, fungerande lagerdistribution och förberedda tillträdesbeslut gör att civila och militära behov kan hanteras utan att samma resurs dubbelräknas.</p></div>
+            <div class="scenario-dimension"><h5>Drivkrafter</h5><p>Förhandlingar ger verifierbara resultat, Ukraina kan behålla sitt försvar och militärt stöd består. Europeiska investeringar ger efter hand förband och stödfunktioner som kan användas i praktiken.</p></div>
+            <div class="scenario-dimension"><h5>Europa och Norden</h5><p>Mer resurser kan läggas på utbildning, underhåll, återställning och gemensamma övningar. Länderna kan bygga upp försörjningskedjor som minskar sårbarheten vid en ny försämring.</p></div>
+            <div class="scenario-dimension"><h5>Sveriges hotbild</h5><p>Färre angrepp mot infrastruktur skulle minska den omedelbara belastningen. Spioneri, otillbörlig påverkan och kriminellas våldsrekrytering kan ändå fortsätta. Lägre synlig aktivitet är inte bevis för att beställarnätverken har försvunnit.</p></div>
+            <div class="scenario-dimension"><h5>Svenskt totalförsvar</h5><p>Sverige får bättre utrymme för att genomföra underrättelsereformen, stärka reparationsberedskapen, utbilda personal och pröva lager och reservsystem. Det är ett tillfälle att minska kvarstående brister, inte ett skäl att avbryta beredskapsarbetet.</p></div>
           </div>
-          <nav class="scenario-links" aria-label="Följ större uthållighet"><a href="#indicator-und">Följ UND:s kontinuitet</a><a href="#indicator-command">Följ ledningen</a><a href="#indicator-continuity">Följ reservdriften</a><a href="#indicator-restoration">Följ reparationstiden</a><a href="#indicator-supply">Följ leverantörsberoenden</a><a href="#indicator-mobility">Följ transportberedskapen</a></nav>
+          <div class="strategic-signals"><h5>Tidiga indikatorer</h5><ul><li>En uppgörelse som följs i praktiken och varaktigt färre dokumenterade skador.</li><li>Fortsatt finansiering och operativt tillgängliga allierade förmågor.</li><li>Övningar som visar att svensk samhällsviktig verksamhet klarar avbrott bättre.</li></ul></div>
+          <nav class="scenario-links" aria-label="Fördjupad uppföljning av strategiskt andrum"><a href="#indicator-peace">Följ säkerhetsläget</a><a href="#indicator-support">Följ tillgängliga förmågor</a><a href="#indicator-continuity">Följ svensk motståndskraft</a></nav>
+        </section>
+        <section class="scenario-panel" id="scenario-content-relaxation" data-scenario-panel="relaxation" aria-labelledby="scenario-panel-relaxation">
+          <h4 id="scenario-panel-relaxation">En osäker avspänning</h4>
+          <p>Striderna i Ukraina minskar, men utan tillräckligt varaktiga säkerhetsgarantier. Samtidigt gör en upplevd avspänning det svårare att hålla ihop den europeiska försvarsuppbyggnaden och det amerikanska stödet.</p>
+          <div class="scenario-dimensions">
+            <div class="scenario-dimension"><h5>Drivkrafter</h5><p>En vapenvila eller nedtrappning minskar det synliga våldet. Andra inrikespolitiska och ekonomiska frågor får större utrymme. Försvarsbeslut skjuts upp samtidigt som Ryssland kan använda minskade strider till att återuppbygga militär styrka.</p></div>
+            <div class="scenario-dimension"><h5>Europa och Norden</h5><p>Europeiska länder kan få tillfälligt lägre belastning men ett större långsiktigt beroende av egna, ännu ofullständiga förmågor. Skillnader i nationell hotuppfattning kan försvåra gemensamma åtgärder om läget åter försämras.</p></div>
+            <div class="scenario-dimension"><h5>Sveriges hotbild</h5><p>Färre synliga sabotagehändelser behöver inte innebära lägre underrättelsehot. Främmande makt kan fortsätta att söka information, påverka beslut och utnyttja svenska aktörers ekonomiska beroenden.</p></div>
+            <div class="scenario-dimension"><h5>Svenskt totalförsvar</h5><p>En lugnare period kan ge tid att utbilda och bygga upp resurser, men försenade investeringar eller osäker allierad tillgänglighet försvagar möjligheten att hantera en ny kris. Sverige behöver bedöma sin beredskap utifrån faktisk förmåga, inte enbart ett lugnare omvärldsläge.</p></div>
+          </div>
+          <div class="strategic-signals"><h5>Tidiga indikatorer</h5><ul><li>Färre strider utan tydliga och tillämpbara säkerhetsgarantier.</li><li>Försenade eller minskade försvarsanslag och leveranser trots kvarstående förmågebrister.</li><li>Indikationer på rysk militär återuppbyggnad och fortsatt underrättelseverksamhet.</li></ul></div>
+          <nav class="scenario-links" aria-label="Fördjupad uppföljning av en osäker avspänning"><a href="#indicator-peace">Följ vapenvilan</a><a href="#indicator-support">Följ politiska och militära åtaganden</a><a href="#indicator-threats">Följ underrättelsehotet</a></nav>
         </section>
       </div>
-      <p class="scenario-caveat">Förloppen är analytiska stresstest, inte prognoser. Samtidiga störningar kan ha olika orsaker och utförare.</p>
     </div>
-
-    <h3 class="topic-visual topic-scenarios" id="scenarier-2027" style="--topic-bg:url('assets/topic-scenarier-2027.webp');--topic-position:center;">Tre möjliga utvecklingsförlopp</h3>
-    <details class="scenario-narrative"><summary id="scenario-uppbyggnad">1. Återkommande störningar, små marginaler</summary><div>
-    <ol class="scenario-sequence" aria-label="Händelsekedja i scenario ett">
-      <li><strong>Förmågor byggs under drift</strong>UND startar, regioner övar reservdrift och masskadeledning och reparationsberedskapen organiseras samtidigt som ordinarie uppgifter fortsätter.</li>
-      <li><strong>Avgränsade störningar återkommer</strong>El, kommunikation, betalningar, GNSS eller en leverantörstjänst faller bort lokalt eller under begränsad tid.</li>
-      <li><strong>Reserverna håller</strong>Reservkraft, manuella rutiner och alternativa förbindelser bär prioriterad verksamhet, men kräver personal och omfördelning.</li>
-      <li><strong>Eftersläpningen växer</strong>Underhåll, utbildning och ordinarie verksamhet skjuts upp. Nästa incident möts med mindre vila och färre fria resurser.</li>
-    </ol>
-    <p>Amerikanska stödförmågor finns kvar men är inte alltid tillgängliga med kort varsel. Europeiska system levereras stegvis, men utbildning, integration och beredskap tar längre tid. I detta scenario kan Sverige fullfölja sina viktigaste allierade åtaganden, stödja Ukraina och hålla samhällsviktig verksamhet i gång, men genom återkommande omprioriteringar.</p>
-    <p>Hotförsök mot Sverige fortsätter. Polisen och säkerhetsmyndigheterna stoppar flera utförare och rekryteringsförsök, men beställare och digitala kontaktvägar finns ofta kvar. Belastningen syns därför även när ett angrepp aldrig genomförs: skydd förstärks, personal binds i utredningar och reservrutiner aktiveras oftare.</p>
-    <p class="scenario-breakpoint"><strong>Brytpunkt:</strong> Förloppet går mot scenario 2 om en ny störning inträffar innan personal, reservmateriel och ordinarie drift har återhämtats. Det går mot scenario 3 om upprepade övningar och verkliga avbrott visar kortare återställningstid utan att andra prioriterade verksamheter måste stängas ned.</p>
-    </div></details>
-
-    <details class="scenario-narrative"><summary id="scenario-samtidiga-storningar">2. Samtidiga bortfall och konkurrerande behov</summary><div>
-    <ol class="scenario-sequence" aria-label="Händelsekedja i scenario två">
-      <li><strong>Belastningen är redan hög</strong>Elbehov, vård, militär beredskap och stöd till allierade använder samma personal, drivmedel och kommunikationsresurser.</li>
-      <li><strong>Två beroenden faller bort</strong>En fysisk skada eller ett fel påverkar regional elförsörjning samtidigt som fiber, en molntjänst, betalningsinfrastruktur eller satellitbaserad kommunikation störs.</li>
-      <li><strong>Följderna sprids</strong>Mobilnät, digital identitet, journaler, larm, betalningar, vattenförsörjning och teknisk styrning får gemensamma problem. GNSS- eller tidsstörningar försvårar vissa reservförfaranden.</li>
-      <li><strong>Återställning blir en prioriteringsfråga</strong>Samma tekniker, skydd, reservdelar och säkra förbindelser behövs på flera skadeplatser och i både civila och militära uppgifter.</li>
-    </ol>
-    <p>Den första störningen behöver inte vara omfattande. Långvarigt torrväder, extrema temperaturer eller ett tekniskt fel kan redan ha minskat marginalerna när ett antagonistiskt angrepp inträffar. Samtidighet är inte i sig belägg för samordning. Följderna växer när reservkraft saknar uthållig bränslepåfyllning, när en alternativ förbindelse går genom samma knutpunkt eller när behörig personal inte kan nå anläggningen. Betalningar kan fungera offline samtidigt som butiken saknar el, varor eller personal. Ett sjukhus kan ha reservkraft men ändå förlora journalåtkomst, kommunikation eller leveranser av läkemedel.</p>
-    <p>En osäker lägesbild skapar ytterligare friktion. Motstridiga uppgifter om vattenkvalitet, betalningar och skadeorsak ökar trycket på 112, kommunernas kontaktvägar och bankernas kundtjänster. Rekryterade utförare kan samtidigt riktas mot reparationsplatser, reservsystem eller andra svagt skyddade mål. Om amerikanska stödförmågor prioriteras till ett annat område måste europeiska och svenska resurser täcka fler uppgifter än planerat. Resultatet blir längre avbrott, uppskjuten vård och underhåll samt hårdare prioritering mellan befolkningens behov, nationellt försvar och värdlandsstöd.</p>
-    <p class="scenario-breakpoint"><strong>Brytpunkt:</strong> Scenario 2 är på väg att förverkligas när reservdrift eller reparation inte längre håller verksamhetens egen tidsgräns och resurser måste tas från en annan prioriterad funktion. Då har ett avgränsat fel blivit ett systemproblem.</p>
-    </div></details>
-
-    <details class="scenario-narrative"><summary id="scenario-battre-uthallighet">3. Övad uthållighet begränsar följderna</summary><div>
-    <ol class="scenario-sequence" aria-label="Händelsekedja i scenario tre">
-      <li><strong>Ansvar och resurser är fördelade</strong>Aktörer, mandat, reservpersonal, avtal, lager och prioriteringsregler är beslutade innan störningen inträffar.</li>
-      <li><strong>Reserverna är prövade</strong>Reservkraft har bränsle och service, alternativa förbindelser är oberoende och manuella rutiner har använts i övning.</li>
-      <li><strong>Felet isoleras</strong>Gemensam lägesbild och skyddade datakanaler gör att driftoperatörer, myndigheter och försvar kan avgränsa bortfallet och skydda reparationsarbetet.</li>
-      <li><strong>Återställningen går snabbare</strong>Prioriterad verksamhet fortsätter och resurser kan flyttas vidare utan att en ny kritisk brist skapas på den första platsen.</li>
-    </ol>
-    <p>UND:s övergång genomförs utan att inhämtning, analys eller partnersamarbeten tappar kontinuitet. Rekryteringskedjor och förberedelser upptäcks tidigare, vilket gör att skydd kan riktas mot både det tänkta målet och de reparations- eller reservfunktioner som annars skulle bli nästa svaga punkt. Europeiska förmågor blir tillgängliga i större omfattning och minskar konkurrensen om vissa amerikanska resurser, även om beroendet inte försvinner under 2027.</p>
-    <p>De förstärkningar som påbörjats under 2026 ger effekt om lagren kan distribueras, inhemsk produktion kan aktiveras när det behövs och utbildad personal faktiskt är tillgänglig. Kortare avbrott och färre följdfel visar förbättringen även när incidenterna fortsätter. Ett avbrott kan fortfarande slå ut en anläggning, men alternativa kommunikationsvägar, tidkällor, betalningsrutiner och bemannade reparationsresurser hindrar att samma störning stoppar vård, ledning och försörjning samtidigt. Förberedda prioriteringar gör det möjligt att stödja allierade utan att samma drivmedel, vårdplats eller tekniker räknas som tillgänglig för flera uppgifter.</p>
-    <p class="scenario-breakpoint"><strong>Brytpunkt:</strong> Förloppet kräver dokumenterade resultat från övningar eller verkliga störningar. Nya planer, avtal och leveranser räcker inte om resurserna saknar bemanning, skydd, bränsle, reservdelar eller mandat att användas.</p>
-    </div></details>
-
-    <h3 id="indikatorer-2027" class="topic-visual topic-scenarios" style="--topic-bg:url('assets/topic-indikatorer-uppfoljning.webp');--topic-position:center;">Tecken som stärker eller försvagar bedömningarna</h3>
-    <p>Indikatorerna skiljer mellan beslut, tillgänglig förmåga och verifierad effekt. Mått bör jämföras för samma sektor och tidsperiod; förändrad rapporteringsgrad, juridisk status och urval noteras separat. Om en uppgift inte är offentlig eller går att verifiera betecknas indikatorn som okänd, inte som en konstaterad brist. En leverans är inte operativ förrän den har personal, uppgift, underhåll och fungerande samband. En reserv är inte verifierad förrän den har burit verksamheten under övning eller ett verkligt avbrott.</p>
+    <h3 id="indikatorer-2027" class="topic-visual topic-scenarios" style="--topic-bg:url('assets/topic-indikatorer-uppfoljning.webp');--topic-position:center;">Vad behöver följas under 2027?</h3>
+    <p>De första fyra områdena nedan hjälper läsaren att bedöma vilket omvärldsscenario utvecklingen närmar sig. De två sista visar hur väl Sverige klarar det läget. Följ förändringar över jämförbara tidsperioder och notera vad som är okänt eller saknar oberoende bekräftelse.</p>
     <div class="case-table-wrap" role="region" aria-label="Indikatorer inför 2027" tabindex="0">
       <table class="case-table indicator-table">
-        <caption>Vad som behöver följas under 2027</caption>
+        <caption>Sex områden för strategisk uppföljning</caption>
         <thead><tr><th scope="col">Område</th><th scope="col">Observera</th><th scope="col">Tolkning</th></tr></thead>
         <tbody>
-          <tr id="indicator-support"><th scope="row"><a href="#varldsordning">Allierade stödförmågor</a></th><td>Bemanning, övningsresultat och faktisk tillgänglighet för amerikanska och europeiska förmågor inom lufttankning, luftförsvar, underrättelser, ledning och långräckviddig förstärkning. Beställningar och leveranser följs separat.</td><td>Europeiska enheter som kan lösa uppgiften utan amerikansk förstärkning minskar beroendet. Ett politiskt stödbesked utan tillgängliga förband eller stödresurser gör det inte.</td></tr>
-          <tr id="indicator-disruptions"><th scope="row"><a href="#sakerhetslage">Dokumenterade skador och avbrott</a></th><td>Verifierade skadehändelser över jämförbara perioder i Europa, berörda funktioner, avbrottens varaktighet och återkommande skadefall i samma sektor. Krigshändelser, sabotage, stoppade försök och oklara orsaker redovisas separat. Följ också om en vapenvila faktiskt minskar skadorna på civil infrastruktur och handelssjöfart.</td><td>Varaktigt färre genomförda angrepp och försök tillsammans med stabilare säkerhetsläge talar emot kapitel 2:s bedömning. Enbart färre lyckade angrepp kan i stället visa bättre skydd. Fler rapporter är inte samma sak som fler faktiska skador.</td></tr>
-          <tr id="indicator-und"><th scope="row"><a href="#underrattelsereformen">UND:s kontinuitet</a></th><td>Bemanning, överförda behörigheter, säkra system, inhämtning, analysleveranser och fungerande samarbete med FRA, Försvarsmakten, Säpo och utländska partner efter den 1 januari 2027.</td><td>Bibehållna leveranser och gemensamma ärenden under hög belastning talar för en fungerande övergång. Försenade behörigheter, vakanta nyckelroller eller avbrott i informationsflöden visar ett kapacitetstapp.</td></tr>
-          <tr id="indicator-threats"><th scope="row"><a href="#sverige">Rekrytering och beställarkedjor</a></th><td>Nya belagda digitala rekryteringsförsök med mål i Sverige och misstänkt eller styrkt beställare utanför Sverige. Skilj nya händelser under 2027 från äldre gärningar med nytt rättsligt besked. Följ om ingripanden når kontaktpersoner och beställare eller endast den senast rekryterade utföraren.</td><td>Fler upptäckta försök kan betyda högre hot, bättre upptäckt eller båda. Varaktigt brutna rekryterings- och betalningskedjor är ett starkare tecken på minskad operativ förmåga än antalet gripanden.</td></tr>
-          <tr id="indicator-command"><th scope="row"><a href="#inledning-foljder-sverige">Ledning, lägesbild och information</a></th><td>Tid till en gemensam lägesbild, tillgång till skyddade förbindelser, motstridiga besked mellan ansvariga aktörer och möjligheten att nå allmänheten när ordinarie mobil- och internettjänster är störda.</td><td>Snabba beslut och samstämmiga besked som fortfarande når berörda verksamheter och invånare begränsar följdfelen. Parallella lägesbilder, oklara mandat eller information som endast finns i utslagna kanaler förlänger avbrottet.</td></tr>
-          <tr id="indicator-continuity"><th scope="row"><a href="#civila-beroenden">Reservdrift i samhällsviktig verksamhet</a></th><td>Tid till inkopplad reservkraft och alternativ kommunikation, faktisk drifttid, bränslepåfyllning, manuella rutiner och vilka vård-, betalnings-, vatten- eller ledningsfunktioner som ändå faller bort.</td><td>Reservdrift inom verksamhetens tidskrav och utan samma felkälla som ordinarie system visar uthållighet. Reserver som startar men inte kan försörjas, bemannas eller kommunicera flyttar bara avbrottet framåt.</td></tr>
-          <tr id="indicator-restoration"><th scope="row"><a href="#forsorjningsberedskap">Reparation och återställning</a></th><td>Vad <a href="https://www.regeringen.se/regeringsuppdrag/2026/09/uppdrag-till-myndigheten-for-civilt-forsvar-att-utveckla-nationell-samordning-av-byggnads--och-reparationsberedskapen/">delredovisningen den 1 mars och slutredovisningen den 30 april</a> leder till i form av namngivna resurser, inställelsetider, avtal, lager, skydd och tillträde.</td><td>Kortare verifierad återställningstid och resurser som kan användas på flera platser talar för scenario 3. Organisationsskisser utan bemanning eller materiel lämnar bristen kvar.</td></tr>
-          <tr id="indicator-space"><th scope="row"><a href="#satelliter">Satellit, GNSS och exakt tid</a></th><td>Störningarnas geografiska omfattning och varaktighet, påverkan på mobilnät, kraftsystem, sjöfart och finansiella tjänster samt om oberoende markbaserade tids-, navigations- och kommunikationslösningar fungerar.</td><td>Ett andra satellitnät minskar bara beroendet om markstationer, fiber, el och leverantörsstyrning inte sammanfaller. Fungerande alternativ för både kommunikation, positionering och tid talar för större uthållighet.</td></tr>
-          <tr id="indicator-priorities"><th scope="row"><a href="#strategiska-domainer">Civil–militär prioritering</a></th><td>Övningar och avtal som visar vem som får drivmedel, vårdplatser, datakapacitet, tekniker, skydd och reservdelar när civila verksamheter, Försvarsmakten och allierade efterfrågar samma resurs.</td><td>Förhandsbeslutade prioriteringar och resurser som inte dubbelräknas minskar beslutstiden. Oklara mandat eller planer där samma resurs förekommer hos flera mottagare ökar risken för scenario 2.</td></tr>
-          <tr id="indicator-supply"><th scope="row"><a href="#ravaror-halvledare">Kritiska varor och leverantörer</a></th><td>Faktiska ledtider, lagernivåernas uthållighet, alternativa leverantörer, prövade exitplaner och tillgång till läkemedel, bränsle, elektronik, transformatorer och andra svårersatta reservdelar. Följ även <a href="#ref-c4-fresenius">läkemedelsproduktionens beredskap</a>, <a href="#ref-c4-livsmedel-lager">lagrens distributionsförmåga</a> och utfallet av gemensamma övningar.</td><td> Ett avtal eller en alternativ leverantör ger effekt först när varan är godkänd och kan levereras i tid. Samma underleverantör, programvara eller förädlingsled kan göra två alternativ beroende av samma flaskhals.</td></tr>
-          <tr id="indicator-personnel"><th scope="row"><a href="#ref-c4-civilplikt-svk">Personal och civilplikt</a></th><td>Antal utbildade och faktiskt tillgängliga personer, bemanningsgrad, repetitionsutbildning och hur nya regler för personalförsörjning omsätts i el- och kommunikationssektorerna.</td><td>Utbildningsmål är inte detsamma som bemannad beredskap. Dokumenterad förmåga att upprätthålla ordinarie drift samtidigt som reservorganisationen aktiveras talar för scenario 3.</td></tr>
-          <tr id="indicator-mobility"><th scope="row"><a href="#ref-c4-military-mobility">Transportberedskap och värdlandsstöd</a></th><td>Formellt antagande och genomförande av EU:s regler för militär rörlighet; övningsresultat för gränsöverskridande transporter, civil försörjning och den svenska inriktningen i <a href="#ref-c4-haga-2027">Hagasamarbetet 2027</a>.</td><td>Kortare administrativa ledtider är en förbättring, men transportförmågan ökar först när personal, fysisk kapacitet och civil drift fungerar samtidigt.</td></tr>
-          <tr id="indicator-cer"><th scope="row"><a href="#ref-c4-cer">Kritiska verksamheters motståndskraft</a></th><td>Genomförandet av lagstiftningen från den 1 januari 2027: identifiering av verksamheter, riskbedömningar, vidtagna skydds- och kontinuitetsåtgärder samt resultat av övningar och tillsyn.</td><td>En ny rättslig skyldighet är inte bevis på förbättrad operativ förmåga. Verifierade åtgärder och minskad avbrottseffekt stärker scenario 3.</td></tr>
-          <tr id="indicator-payments"><th scope="row"><a href="#digitala-betalningar">Betalningar och digitala tjänster</a></th><td>Resultat från kontinuitetstester, tid till återställning, beroenden till administratörer och moln- eller betaltjänstleverantörer samt om offlinebetalning fungerar tillsammans med el, personal och varuflöden.</td><td>Kritiska processer som fortsätter under systemåterställning visar motståndskraft. Tester som endast visar att en teknisk reserv startar säger mindre om hela tjänsten kan användas av verksamheten.</td></tr>
+          <tr id="indicator-peace"><th scope="row"><a href="#sakerhetslage">Kriget och säkerhetsgarantierna</a></th><td>Utfall av förhandlingar, dokumenterade brott mot eventuella eldupphör, verifierade skador på civila funktioner samt konkreta garantier till Ukraina.</td><td>Varaktigt färre skador och garantier med faktiska resurser talar för minskat hottryck. En kort vapenvila räcker inte.</td></tr>
+          <tr id="indicator-support"><th scope="row"><a href="#varldsordning">Allierat stöd</a></th><td>Verkställda styrkebeslut, finansiering av Ukrainastöd, övningsresultat och faktisk tillgänglighet för lufttankning, transporter, underrättelser och ledning. Följ amerikanska beslut och europeiska ersättningar var för sig.</td><td>Tillgängliga förband och stödfunktioner stärker alliansens praktiska handlingsförmåga. Minskade åtaganden utan fungerande ersättning talar för försvagat stöd.</td></tr>
+          <tr id="indicator-disruptions"><th scope="row"><a href="#fallkarta">Skador och störningar i Europa</a></th><td>Verifierade skadehändelser, avbrottens varaktighet och återkommande incidenter i samma sektor. Skilj krigshändelser, sabotage, stoppade försök och okända orsaker.</td><td>Fler och längre avbrott talar för högre belastning. Färre skadefall kan bero på bättre skydd även om försöken fortsätter.</td></tr>
+          <tr id="indicator-threats"><th scope="row"><a href="#sverige">Underrättelsehot och rekrytering</a></th><td>Belagda nya rekryteringsförsök, myndigheternas hotbedömningar och rättsliga besked om beställare och mellanhänder. Håll isär händelsedatum och datum för offentliggörande.</td><td>Fler upptäckta försök kan bero på bättre upptäckt. Bestående minskning av nätverkens verksamhet är ett starkare tecken på lägre hot.</td></tr>
+          <tr id="indicator-restoration"><th scope="row"><a href="#strategiska-domainer">Svensk ledning och återställning</a></th><td>UND:s kontinuitet, genomförda åtgärder efter <a href="https://www.regeringen.se/regeringsuppdrag/2026/09/uppdrag-till-myndigheten-for-civilt-forsvar-att-utveckla-nationell-samordning-av-byggnads--och-reparationsberedskapen/">uppdraget om byggnads- och reparationsberedskap</a> samt dokumenterade återställningstider.</td><td>Bibehållen informationsdelning, bemannade reparationsresurser och kortare avbrott stärker svensk förmåga oberoende av omvärldsscenario.</td></tr>
+          <tr id="indicator-continuity"><th scope="row"><a href="#strategiska-domainer">Civil och militär beredskap</a></th><td>Gemensamma övningar, fungerande reservdrift, faktisk lagerdistribution, läkemedelsproduktion och tillgänglig personal. Följ om civila och militära planer bygger på samma begränsade resurser.</td><td>Verksamheter som håller i gång under samtidiga avbrott och utan dubbelräkning av resurser stärker beredskapen. Beslut eller inköp visar inte på egen hand färdig förmåga.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Offentliga källor kan ge underlag för kvartalsvis uppföljning. Tre tidsserier behöver följas var för sig: <em>hottrycket</em>, <em>störningens effekt på verksamheten</em> och <em>tiden till återställning</em>. Ett år med fler upptäckta försök men färre genomförda angrepp kan visa bättre upptäckt. Ett år med lika många angrepp men kortare avbrott kan visa bättre motståndskraft.</p>
-    <details class="assessment-revision">
-      <summary>Vad skulle kunna ändra rapportens bedömningar?</summary>
-      <div class="assessment-revision-content">
-        <p>Bedömningarna omprövas när ny information visar att en förmåga har tagits i bruk, att ett nätverk har förlorat eller återfått operativ kapacitet eller att samhällsviktig verksamhet klarar belastning bättre eller sämre än tidigare.</p>
-        <nav class="assessment-revision-grid" aria-label="Uppgifter som kan ändra respektive bedömning">
-          <a href="#indicator-support"><strong>Allierad tillgänglighet</strong>Operativa europeiska förmågor eller minskad amerikansk tillgänglighet som förändrar Europas faktiska handlingsutrymme.</a>
-          <a href="#indicator-disruptions"><strong>Skador och avbrott i Europa</strong>Om dokumenterade skador och avbrott fortsätter eller varaktigt minskar.</a>
-          <a href="#indicator-threats"><strong>Hotnätverkens förmåga</strong>Om beställare, kontaktvägar och betalningskedjor fortsätter, bryts eller ersätts.</a>
-          <a href="#indicator-command"><strong>Ledning och information</strong>Hur snabbt ansvariga aktörer kan skapa en gemensam lägesbild, fatta prioriteringsbeslut och nå berörda verksamheter och invånare.</a>
-          <a href="#indicator-continuity"><strong>Drift under avbrott</strong>Om vård, el, kommunikation, betalningar och ledning kan fortsätta inom sina tidskrav.</a>
-          <a href="#indicator-restoration"><strong>Bemannad återställning</strong>Reparationsresurser, lager, skydd och mandat som fungerar samtidigt på flera platser.</a>
-          <a href="#indicator-supply"><strong>Försörjningens uthållighet</strong>Om lager, alternativa leverantörer och exitplaner håller när flera verksamheter efterfrågar samma varor och tjänster.</a>
-        </nav>
-      </div>
-    </details>
+    <h3>Prioriteringar för Sverige oavsett scenario</h3>
+    <p>Tre uppgifter är viktiga även om hottrycket minskar:</p>
+    <ul class="strategic-priorities">
+      <li><strong>Skydda information och upprätthåll underrättelsearbetet.</strong> UND:s övergång behöver fungera utan att befintlig inhämtning, analys och informationsdelning stannar upp.</li>
+      <li><strong>Pröva reservdriften och återställningen.</strong> Vård, el, betalningar, kommunikation och försörjning behöver klara samtidiga påfrestningar med tillgänglig personal och oberoende reserver.</li>
+      <li><strong>Samordna nationella och allierade behov.</strong> Planer för värdlandsstöd, civil försörjning och svenskt försvar måste bygga på resurser som faktiskt finns tillgängliga och inte räknas flera gånger.</li>
+    </ul>
+    <p>Rapportens fyra <a href="#bedomningar">sannolikhetsbedömningar</a> omprövas när nya belägg förändrar förutsättningarna. Ett enskilt angrepp, en kort nedtrappning eller ett nytt försvarsbesked räcker inte för att avgöra vilket framtidsläge som håller på att växa fram.</p>
   </div>
 </section>
-
 
 <section class="section" id="metod" aria-labelledby="h-metod">
         <div class="section-kicker">Transparens · metod och avgränsningar</div>

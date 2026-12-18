@@ -1687,6 +1687,122 @@ html{overflow-x:clip}
     @supports not selector(:has(*)){#scenario-compare .strategic-choices{display:none}}
     @media print{#scenario-compare .scenario-panel{display:block!important;break-inside:avoid;margin-bottom:12px}#scenario-compare .strategic-choices{display:none}}
   </style>
+
+  <style id="responsive-mobile-reading">
+    .mobile-search-link{display:none}
+    @media screen and (max-width:850px){
+      :root{--mobile-gutter:16px;--mobile-topbar-height:52px}
+      html{scroll-padding-top:calc(var(--mobile-topbar-height) + 60px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+      body{font-size:17px;line-height:1.7}
+      .shell,.layout,.topbar-inner{width:calc(100% - var(--mobile-gutter) - var(--mobile-gutter));max-width:var(--max)}
+      .topbar-inner{height:49px;min-height:49px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0}
+      .brand{min-width:0;gap:7px;min-height:44px}
+      .brand-logo{width:86px;height:24px;flex-shrink:0}
+      .brand-inblick{font-size:1rem}
+      .brand-year{font-size:.58rem;letter-spacing:.07em;white-space:normal;line-height:1.3}
+      .topbar .nav{display:none}
+      .mobile-search-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;flex-shrink:0;padding:0 6px;color:#e5c85d;font:600 .88rem/1.3 var(--sans);text-decoration:none}
+      .report-search{padding:18px 0;scroll-margin-top:0}
+      .report-search-controls{gap:8px}
+      .report-search input,.report-search button{min-height:46px;font-size:16px}
+      .report-search input{padding:10px 12px}
+      .report-search button{padding:10px 15px}
+      .report-search-target{scroll-margin-top:10px}
+      #report-search-list{padding-left:20px;overflow-wrap:anywhere}
+      .hero{min-height:0;padding:32px 0 34px}
+      .hero h1{font-size:clamp(2.15rem,9.5vw,4rem);line-height:1.08;overflow-wrap:break-word;text-wrap:balance}
+      .hero-lead{font-size:1.05rem;line-height:1.6}
+      .hero::after{display:none!important}
+      .layout{padding-top:10px;padding-bottom:48px;display:block}
+      .toc{top:var(--mobile-topbar-height);width:100%;margin:0 0 18px;position:sticky;z-index:20;overflow:visible}
+      .toc-panel{position:relative;overflow:visible;width:100%;background:#0b1c2f;box-shadow:0 8px 18px #0005}
+      .toc-panel>summary{min-height:50px;padding:10px 12px;font-size:.75rem;line-height:1.25}
+      .toc-current{font-size:.9rem;min-width:0;color:#e0e5eb}
+      .toc-panel[open]>.toc-body{position:absolute;top:100%;left:-1px;right:-1px;max-height:min(65vh,480px);max-height:min(65dvh,480px);overflow-y:auto;overflow-x:hidden;background:#0b1c2f;border:1px solid rgba(184,151,58,.48);box-shadow:0 18px 32px #0008;padding:8px;overscroll-behavior:contain}
+      .toc .toc-body a,.toc-group>summary{min-height:44px;font:500 .9rem/1.4 var(--sans);padding:11px 10px;overflow-wrap:break-word}
+      .toc-group>summary{align-items:center}
+      .toc .toc-depth-4{font-size:.85rem}
+      main,main .section,main .longform,main .chapter-context,main .chapter-full,main .chapter-full-content{min-width:0;max-width:100%}
+      main .section{padding-top:26px;padding-bottom:30px}
+      main p,main li,main td,main th,main h2,main h3,main h4,main figcaption{overflow-wrap:break-word}
+      main p a,main li a,main td a,main th a{overflow-wrap:anywhere}
+      .longform p,.chapter-conclusion>p{font-size:1.0625rem;line-height:1.76;color:#e0e3e7;margin-bottom:1.12em}
+      .section-intro,.intro,.report-summary .section-intro{font-size:1.0625rem;line-height:1.68;color:#e0e3e7}
+      h2,.report-summary h2{font-size:clamp(1.75rem,6.6vw,2.7rem);line-height:1.17;max-width:none;text-wrap:balance}
+      .longform h3{font-size:clamp(1.4rem,4.8vw,1.8rem);line-height:1.26}
+      .longform h4{font-size:1.22rem;line-height:1.35}
+      .report-summary{left:0;width:100%;padding:24px 0 28px}
+      .report-summary::before{left:50%}
+      .report-summary .case-table-wrap{overflow:visible;margin:20px 0 26px;border:0}
+      .report-summary .case-table{display:block;width:100%;min-width:0;border-collapse:separate;font: .94rem/1.55 var(--sans)}
+      .report-summary .case-table caption{display:block;padding:0 0 10px;background:transparent;font-size:1rem;font-weight:600}
+      .report-summary .case-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .report-summary .case-table tbody{display:grid;gap:10px;width:100%}
+      .report-summary .case-table tr{display:block;border:1px solid var(--line);border-left:3px solid var(--gold);background:#10243a;padding:13px 14px}
+      .report-summary .case-table th,.report-summary .case-table td{display:block;width:100%;padding:0;border:0}
+      .report-summary .case-table th{font-size:1rem;line-height:1.45}
+      .report-summary .case-table td:first-of-type{color:#f0d477;font-weight:700;margin:8px 0}
+      .report-summary .case-table td:last-child{color:#d9e0e7}
+      .chapter-opening{left:calc(-1 * var(--mobile-gutter));width:calc(100% + var(--mobile-gutter) + var(--mobile-gutter));min-height:0;margin:16px 0 22px;padding:28px var(--mobile-gutter) 24px;max-width:none}
+      .chapter-opening-bg{background-image:linear-gradient(180deg,rgba(10,22,40,.68),rgba(10,22,40,.93) 68%,#0a1628),var(--chapter-bg)}
+      .chapter-opening-content,.chapter-opening-caption{width:100%;max-width:100%;margin-inline:0}
+      .chapter-opening-content h2{font-size:clamp(1.8rem,6.8vw,2.6rem);line-height:1.15;text-wrap:balance}
+      .chapter-opening .judgement{padding:14px;margin:16px 0 8px;background:rgba(12,30,48,.94)}
+      .chapter-opening .judgement-question{font-size:1.14rem;line-height:1.48}
+      .chapter-judgement .judgement-answer{grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:10px 14px}
+      .chapter-judgement .chapter-meter{grid-column:1;grid-row:1;width:88px;margin:0}
+      .chapter-meter-center{padding:7px}
+      .chapter-meter-level{font-size:.66rem}
+      .chapter-meter-band{font-size:.58rem}
+      .chapter-judgement .likelihood{grid-column:2;grid-row:1;text-align:left;font-size:1rem}
+      .chapter-judgement .judgement-conclusion{grid-column:1/-1;grid-row:2;font:1rem/1.65 var(--sans);color:#e5e9ec}
+      .chapter-opening-caption{font-size:.76rem;line-height:1.5}
+      .chapter-film-featured{margin:14px 0 18px;max-width:100%}
+      .chapter-film-featured .chapter-film-video{object-fit:contain}
+      .chapter-full>summary{min-height:64px;padding:13px 14px;gap:12px}
+      .chapter-full-text strong{font-size:1.15rem}
+      .chapter-full-text small{font-size:.82rem}
+      .chapter-full-content{padding:4px 0 14px}
+      .section h3.topic-visual,.section h4.topic-visual{display:block;align-content:end;left:0;width:100%;max-width:100%;min-height:clamp(160px,43vw,245px);margin:32px 0 18px;padding:48px 18px 20px;overflow:visible;border:1px solid rgba(184,151,58,.42);font-size:clamp(1.48rem,5.8vw,2.1rem);line-height:1.18;text-wrap:balance;background-image:linear-gradient(180deg,rgba(10,22,40,.25),rgba(10,22,40,.85) 58%,rgba(10,22,40,.97)),var(--topic-bg)}
+      .section h4.topic-visual{min-height:clamp(150px,40vw,220px);font-size:clamp(1.35rem,5vw,1.9rem)}
+      .section h3.topic-visual::after,.section h4.topic-visual::after{left:18px;top:16px}
+      .chapter-photo,.chapter-figure,.order-map,.year-timeline,.method-box,.chapter-refs,.political-landscape{min-width:0;max-width:100%}
+      .chapter-photo img,.chapter-opening video,.report-sat-video video,.corridor-figure img{max-width:100%;height:auto}
+      .case-table-wrap,.figure-scroll,.table-wrap,.year-timeline-scroll{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b8973a transparent}
+      .case-table-wrap:not(.report-summary .case-table-wrap):focus-visible,.figure-scroll:focus-visible{outline:2px solid #e5c85d;outline-offset:3px}
+      .chapter-refs ol{font-size:.88rem;line-height:1.65}
+      .source-note,.chapter-photo figcaption,.order-map figcaption,.year-timeline figcaption{font-size:.84rem;line-height:1.55}
+      .fall-controls select,.fall-controls input,.thematic-controls select,.thematic-controls input,.thematic-filter-body input[type=search]{font-size:16px;min-height:44px;max-width:100%}
+      .fall-actions button,.thematic-actions button,.thematic-popup-actions button,.thematic-popup-actions a,.thematic-case-modal button{min-height:44px}
+      #annual-case-map,#nordic-corridor-map,#hormuz-map,.thematic-map,#russia-place-map{width:100%;max-width:100%;min-height:300px;height:clamp(300px,52vh,470px);height:clamp(300px,52svh,470px)}
+      .leaflet-touch .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
+      .leaflet-control-layers{max-width:calc(100vw - 100px)}
+      .leaflet-popup-content{max-width:calc(100vw - 86px);overflow-wrap:anywhere}
+      .fall-card p,.thematic-card p{font-size:.94rem;line-height:1.6}
+      .fall-about>summary,.fall-filter-panel>summary,.fall-map-guide>summary{font-size:.9rem;min-height:44px}
+      #scenario-compare .strategic-choices{grid-template-columns:1fr}
+      #scenario-compare .strategic-choice{min-height:56px;padding:12px}
+      #scenario-compare .strategic-choice strong{font-size:1rem}
+      #scenario-compare .strategic-choice small{font-size:.8rem}
+      #scenario-compare .scenario-dimension p,#scenario-compare .strategic-signals ul{font-size:.94rem;line-height:1.6}
+      .indicator-table td,.indicator-table th{font-size:.94rem;line-height:1.6}
+      .site-watermark{opacity:.012}
+      .report-terrain{background-image:linear-gradient(90deg,rgba(7,16,28,.94),rgba(7,16,28,.91)),var(--terrain-image)}
+    }
+    @media screen and (max-width:400px){
+      :root{--mobile-gutter:14px}
+      .brand-logo{width:76px}
+      .brand{gap:5px}
+      .brand-year{font-size:.52rem;max-width:65px}
+      .mobile-search-link{min-width:42px}
+      .report-search button{padding-inline:13px}
+      .chapter-opening .judgement{padding:12px}
+      .chapter-judgement .judgement-answer{column-gap:11px}
+      .case-table-wrap .case-table td,.case-table-wrap .case-table th{overflow-wrap:break-word}
+    }
+    @media screen and (max-width:850px) and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+
 </head>
 <body>
   <div class="report-terrain" aria-hidden="true"></div>
@@ -1695,6 +1811,7 @@ html{overflow-x:clip}
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#start" aria-label="Svensk OSINT, INBLICK årsrapport 2026"><img class="brand-logo" src="https://veckobrevskartan.github.io/INBLICK-Otillb-rlig-p-verkan/assets/svensk-osint-logo.png" alt="Svensk OSINT"><span class="brand-inblick">INBLICK</span><span class="brand-year">ÅRSRAPPORT · 2026</span></a>
+      <a class="mobile-search-link" href="#report-search" aria-label="Sök i rapporten">Sök</a>
       <nav class="nav" aria-label="Huvudnavigation"><a href="#report-search">Sök</a><a href="#bedomningar">Bedömning</a><a href="#fallkarta">Fallkarta</a><a href="#varldsordning">Världsordning</a><a href="#sakerhetslage">Säkerhetsläge</a><a href="#sverige">Hot mot Sverige</a><a href="#strategiska-domainer">Förmåga</a><a href="#metod">Metod</a></nav>
     </div>
   </header>
@@ -1811,7 +1928,7 @@ html{overflow-x:clip}
   <div class="chapter-opening-content"><div class="section-kicker">01 · Geopolitisk ram</div>
   <h2 id="h-varldsordning">USA prioriterar om – Europa kan ännu inte ersätta stödet</h2>
   <figure class="chapter-film-featured">
-    <video class="chapter-film-video" controls autoplay muted loop playsinline preload="auto" poster="assets/chapter-01-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 01, Världsordning">
+    <video class="chapter-film-video" controls muted loop playsinline preload="none" poster="assets/chapter-01-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 01, Världsordning">
       <source src="assets/chapter-01-summary.mp4?v=20261109-1" type="video/mp4">
       Din webbläsare kan inte spela upp MP4-video.
     </video>
@@ -2153,7 +2270,7 @@ html{overflow-x:clip}
   <div class="chapter-opening-content"><div class="section-kicker">02 · Krig, avskräckning och geografiska samband</div>
   <h2 id="h-sakerhetslage">Krig och sabotage orsakar återkommande avbrott i Europa</h2>
   <figure class="chapter-film-featured">
-    <video class="chapter-film-video" controls autoplay muted loop playsinline preload="auto" poster="assets/chapter-02-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 02, Europas säkerhetsläge">
+    <video class="chapter-film-video" controls muted loop playsinline preload="none" poster="assets/chapter-02-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 02, Europas säkerhetsläge">
       <source src="assets/chapter-02-summary.mp4?v=20261109-2" type="video/mp4">
       Din webbläsare kan inte spela upp MP4-video.
     </video>
@@ -2959,7 +3076,7 @@ html{overflow-x:clip}
 <div class="chapter-opening-content"><div class="section-kicker">03 · Hot, aktörer och metoder</div>
   <h2 id="h-sverige">Beställare kan nå svenska utförare över nätet</h2>
   <figure class="chapter-film-featured">
-    <video class="chapter-film-video" controls autoplay muted loop playsinline preload="auto" poster="assets/chapter-03-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 03, Hot mot Sverige">
+    <video class="chapter-film-video" controls muted loop playsinline preload="none" poster="assets/chapter-03-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 03, Hot mot Sverige">
       <source src="assets/chapter-03-summary.mp4?v=20261109-3" type="video/mp4">
       Din webbläsare kan inte spela upp MP4-video.
     </video>
@@ -4422,7 +4539,7 @@ html{overflow-x:clip}
 <div class="chapter-opening-content"><div class="section-kicker">04 · Underrättelser, samhällsviktig drift och försörjning</div>
   <h2 id="h-strategiska-domainer">Sverige bygger beredskap – men flera delar är inte klara</h2>
   <figure class="chapter-film-featured">
-    <video class="chapter-film-video" controls autoplay muted loop playsinline preload="auto" poster="assets/chapter-04-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 04, Förmåga och beroenden">
+    <video class="chapter-film-video" controls muted loop playsinline preload="none" poster="assets/chapter-04-summary-poster.webp" aria-label="Ljudlös sammanfattningsfilm för kapitel 04, Förmåga och beroenden">
       <source src="assets/chapter-04-summary.mp4?v=20261109-4" type="video/mp4">
       Din webbläsare kan inte spela upp MP4-video.
     </video>
@@ -5652,13 +5769,35 @@ html{overflow-x:clip}
     sync();
     if (mobile.addEventListener) mobile.addEventListener('change', sync);
     else if (mobile.addListener) mobile.addListener(sync);
-    panel.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', () => {
-        if (mobile.matches) panel.removeAttribute('open');
+    const revealTarget = (id) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      for (let ancestor = target.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor.tagName === 'DETAILS' && ancestor.classList.contains('chapter-full')) ancestor.open = true;
+      }
+    };
+    panel.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', () => {
+        revealTarget(anchor.dataset.tocTarget);
+        if (mobile.matches) panel.open = false;
       });
     });
-    window.addEventListener('hashchange', () => {
-      if (mobile.matches) panel.removeAttribute('open');
+    const handleHash = () => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+      if (id) revealTarget(id);
+      if (mobile.matches) panel.open = false;
+    };
+    window.addEventListener('hashchange', handleHash);
+    handleHash();
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches && panel.open) {
+        panel.open = false;
+        panel.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (mobile.matches && panel.open && !panel.contains(event.target)) panel.open = false;
     });
 
     const major = [...standalone, ...chapters, ...closing]
@@ -5666,6 +5805,7 @@ html{overflow-x:clip}
       .filter(item => item.element);
     const currentLabel = panel.querySelector('.toc-current');
     let scheduled = false;
+    let lastChapterId = null;
 
     const updateCurrent = () => {
       scheduled = false;
@@ -5675,9 +5815,10 @@ html{overflow-x:clip}
         if (item.element.getBoundingClientRect().top <= focusLine) active = item;
       });
 
-      chapterGroups.forEach((group, id) => {
-        group.open = id === active.id;
-      });
+      if (lastChapterId !== active.id && !(mobile.matches && panel.open)) {
+        chapterGroups.forEach((group, id) => { group.open = id === active.id; });
+        lastChapterId = active.id;
+      }
 
       panel.querySelectorAll('a[aria-current]').forEach(anchor => anchor.removeAttribute('aria-current'));
       let activeTarget = active.id;
@@ -5687,7 +5828,7 @@ html{overflow-x:clip}
         chapter.querySelectorAll('h3[id]').forEach(heading => {
           const nearestDetails = heading.closest('details');
           const isMainHeading = (!nearestDetails || nearestDetails.classList.contains('chapter-full')) && !heading.closest('figure, [role="tabpanel"]');
-          if (isMainHeading && heading.getBoundingClientRect().top <= focusLine) {
+          if (isMainHeading && heading.getClientRects().length && heading.getBoundingClientRect().top <= focusLine) {
             activeTarget = heading.id;
           }
         });
@@ -5716,5 +5857,25 @@ html{overflow-x:clip}
 })();
 </script>
 
+<script id="chapter-video-playback">
+(() => {
+  const init = () => {
+    const mobile = window.matchMedia('(max-width:850px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
+    if (mobile.matches || reduced.matches || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        observer.unobserve(video);
+        if (!mobile.matches && !reduced.matches && video.paused && video.currentTime === 0) video.play().catch(() => {});
+      });
+    }, {threshold:.35});
+    document.querySelectorAll('.chapter-film-featured video').forEach(video => observer.observe(video));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
+</script>
 </body>
 </html>

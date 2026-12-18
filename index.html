@@ -5860,18 +5860,37 @@ html{overflow-x:clip}
 <script id="chapter-video-playback">
 (() => {
   const init = () => {
-    const mobile = window.matchMedia('(max-width:850px)');
+    const mobile = window.matchMedia('(max-width:850px), (hover:none) and (pointer:coarse)');
     const reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
-    if (mobile.matches || reduced.matches || !('IntersectionObserver' in window)) return;
+    const videos = document.querySelectorAll('.chapter-film-featured video');
+    if (reduced.matches) return;
+    if (!mobile.matches) {
+      // Datorversionen: tidigare automatisk uppspelning och förladdning.
+      videos.forEach(video => {
+        video.autoplay = true;
+        video.preload = 'auto';
+        if (video.paused) video.play().catch(() => {});
+      });
+      return;
+    }
+    // Mobil: starta först när filmen syns, utan ljud eller helskärmsläge.
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(video => { video.autoplay = true; });
+      return;
+    }
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || entry.intersectionRatio < .25) return;
         const video = entry.target;
         observer.unobserve(video);
-        if (!mobile.matches && !reduced.matches && video.paused && video.currentTime === 0) video.play().catch(() => {});
+        if (!video.paused || video.currentTime > 0) return;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.play().catch(() => {});
       });
-    }, {threshold:.35});
-    document.querySelectorAll('.chapter-film-featured video').forEach(video => observer.observe(video));
+    }, {threshold:.25});
+    videos.forEach(video => observer.observe(video));
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();

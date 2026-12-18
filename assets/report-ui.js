@@ -80,33 +80,33 @@ document.documentElement.setAttribute('data-report-ui', 'loaded');
   const series = {
     brent: {
       name:'Brentolja', unit:'USD/fat', color:'#e5c85d', mode:'prices',
-      labels:['Kv 4 2025','Kv 1 2026','Kv 2 2026','Juli 2026','Augusti 2026','September 2026','Oktober 2026'],
-      values:[63.7,80.5,104.4,83.4,90.9,116.8,125.0], base:63.7
+      labels:['Kv 4 2025','Kv 1 2026','Kv 2 2026','Juli 2026','Augusti 2026','September 2026','Oktober 2026','November 2026'],
+      values:[63.7,80.5,104.4,83.4,90.9,116.8,125.0,95.3], base:63.7
     },
     gas: {
       name:'Europeisk TTF-gas', unit:'USD/MMBtu', color:'#65b8c7', mode:'prices',
-      labels:['Kv 4 2025','Kv 1 2026','Kv 2 2026','Juli 2026','Augusti 2026','September 2026','Oktober 2026'],
-      values:[10.26,13.63,15.58,18.06,21.11,25.42,28.50], base:10.26
+      labels:['Kv 4 2025','Kv 1 2026','Kv 2 2026','Juli 2026','Augusti 2026','September 2026','Oktober 2026','November 2026'],
+      values:[10.26,13.63,15.58,18.06,21.11,25.42,28.50,28.37], base:10.26
     },
     'oil-total': {
       name:'Olja totalt', unit:'mn fat/dag', color:'#e5c85d', mode:'flows',
-      labels:['Kv 1 2025','Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026'],
-      values:[20.9,21.0,21.3,21.6,14.9,4.9], base:20.9
+      labels:['Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026','Kv 3 2026'],
+      values:[21.1,21.4,21.6,15.0,5.1,9.1], base:21.1
     },
     crude: {
       name:'Råolja och kondensat', unit:'mn fat/dag', color:'#d48854', mode:'flows',
-      labels:['Kv 1 2025','Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026'],
-      values:[14.8,14.9,15.0,15.9,10.9,3.7], base:14.8
+      labels:['Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026','Kv 3 2026'],
+      values:[14.9,15.1,15.9,10.9,3.8,7.3], base:14.9
     },
     products: {
       name:'Oljeprodukter', unit:'mn fat/dag', color:'#9d86d8', mode:'flows',
-      labels:['Kv 1 2025','Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026'],
-      values:[6.2,6.2,6.3,5.7,4.0,1.1], base:6.2
+      labels:['Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026','Kv 3 2026'],
+      values:[6.2,6.3,5.7,4.1,1.2,1.8], base:6.2
     },
     lng: {
       name:'LNG', unit:'miljarder kubikfot/dag', color:'#65b8c7', mode:'flows',
-      labels:['Kv 1 2025','Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026'],
-      values:[11.7,11.0,10.9,10.5,7.4,0.8], base:11.7
+      labels:['Kv 2 2025','Kv 3 2025','Kv 4 2025','Kv 1 2026','Kv 2 2026','Kv 3 2026'],
+      values:[11.0,10.9,10.5,7.4,0.8,1.4], base:11.0
     }
   };
   const ns = 'http://www.w3.org/2000/svg';
@@ -130,7 +130,7 @@ document.documentElement.setAttribute('data-report-ui', 'loaded');
     const item = series[id];
     const actual = item.values[index];
     const normalized = Math.round(actual / item.base * 100);
-    const suffix = item.mode === 'prices' ? ' · index Q4 2025 = 100' : ' · index Q1 2025 = 100';
+    const suffix = item.mode === 'prices' ? ' · index Q4 2025 = 100' : ' · index Q2 2025 = 100';
     readout.replaceChildren();
     const strong = document.createElement('strong');
     strong.textContent = item.name + ' · ' + item.labels[index] + ': ';
@@ -156,7 +156,7 @@ document.documentElement.setAttribute('data-report-ui', 'loaded');
     svg.appendChild(make('title', { id:'hormuz-chart-svg-title' }, mode === 'prices' ? 'Index för olje- och gaspriser' : 'Index för leveranser genom Hormuzsundet'));
     svg.appendChild(make('desc', { id:'hormuz-chart-svg-desc' }, mode === 'prices'
       ? 'Brentolja och europeisk naturgas, indexerade med fjärde kvartalet 2025 som 100. Punktvärden visar faktiska priser.'
-      : 'Olja och flytande naturgas, indexerade med första kvartalet 2025 som 100. Punktvärden visar faktiska transportvolymer.'));
+      : 'Olja och flytande naturgas, indexerade med andra kvartalet 2025 som 100. Punktvärden visar faktiska transportvolymer.'));
     const grid = make('g', { 'aria-hidden':'true' });
     for (let value = 0; value <= yMax; value += step) {
       const y = top + plotHeight * (1 - value / yMax);
@@ -168,12 +168,12 @@ document.documentElement.setAttribute('data-report-ui', 'loaded');
     const x = function (index) { return left + (labels.length === 1 ? 0 : plotWidth * index / (labels.length - 1)); };
     labels.forEach(function (_, index) {
       const shortLabel = mode === 'prices'
-        ? ['Q4 25','Q1 26','Q2 26','Jul 26','Aug 26','Sep 26','Okt 26'][index]
-        : ['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26'][index];
+        ? ['Q4 25','Q1 26','Q2 26','Jul 26','Aug 26','Sep 26','Okt 26','Nov 26'][index]
+        : ['Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'][index];
       svg.appendChild(make('text', { x:x(index), y:height-40, 'text-anchor':'middle', class:'chart-axis-strong' }, shortLabel));
     });
     svg.appendChild(make('text', { x:left, y:height-12, class:'chart-axis' },
-      mode === 'prices' ? 'Index (Q4 2025 = 100)' : 'Index (Q1 2025 = 100)'));
+      mode === 'prices' ? 'Index (Q4 2025 = 100)' : 'Index (Q2 2025 = 100)'));
     if (!ids.length) {
       svg.appendChild(make('text', { x:width/2, y:top+plotHeight/2, 'text-anchor':'middle', class:'chart-axis-strong' }, 'Välj minst en serie'));
       return;
@@ -222,10 +222,10 @@ document.documentElement.setAttribute('data-report-ui', 'loaded');
       strong.textContent = mode === 'prices' ? 'Prisindex: ' : 'Flödesindex: ';
       readout.append(strong, document.createTextNode(mode === 'prices'
         ? 'Q4 2025 = 100. Välj en punkt för månad och faktiskt pris.'
-        : 'Q1 2025 = 100. Välj en punkt för kvartal och faktisk volym.'));
+        : 'Q2 2025 = 100. Välj en punkt för kvartal och faktisk volym.'));
       note.textContent = mode === 'prices'
-        ? 'Priser: index Q4 2025 = 100, månadsdata till oktober 2026. Tabellen visar de faktiska priserna.'
-        : 'Flöden: index Q1 2025 = 100, kvartalsdata till Q2 2026. Olja och LNG har olika måttenheter; punkterna visar faktiska volymer.';
+        ? 'Priser: index Q4 2025 = 100, månadsdata till november 2026. Tabellen visar de faktiska priserna.'
+        : 'Flöden: index Q2 2025 = 100, kvartalsdata till Q3 2026. Olja och LNG har olika måttenheter; punkterna visar faktiska volymer.';
       render();
     });
   });
